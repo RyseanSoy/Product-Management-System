@@ -25,6 +25,12 @@ export default function AddProductPage() {
     const [price, setPrice] = useState("");
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+    // Get all products (used on load and after adding a product)
+    async function getProducts() {
+        const res = await fetch("/api/getAllProducts");
+        setProducts(await res.json());
+    }
+
     // Check if user is logged in and get all products
     useEffect(() => {
         if (!pb.authStore.isValid) {
@@ -34,13 +40,6 @@ export default function AddProductPage() {
 
         void getProducts();
     }, [router]);
-    // Get all products by calling the api
-    async function getProducts() {
-        const response = await fetch("/api/getAllProducts");
-        if (response.ok) {
-            setProducts(await response.json());
-        }
-    }
 
     async function addProduct(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
@@ -59,7 +58,7 @@ export default function AddProductPage() {
                     price: Number(price),
                 }),
             });
-
+            // Get response from api
             const result = await response.json();
             if (!response.ok) {
                 throw new Error(result.error || "Failed to add product");
