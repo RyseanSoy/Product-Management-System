@@ -20,38 +20,22 @@ export default function Products() {
     const router = useRouter();
     const [products, setProducts] = useState<Product[]>([]);
 
-    const getProducts = async () => {
-
-        const res = await fetch("/api/getAllProducts");
-
-        setProducts(await res.json());
-
-    };
-
-
     useEffect(() => {
         if (!pb.authStore.isValid) {
             router.push("/login");
             return;
         }
 
-        void getProducts();
+        const getProducts = async () => {
+            const res = await fetch("/api/getAllProducts");
+            setProducts(await res.json());
+        };
 
+        void getProducts();
     }, [router]);
 
 
-    const deleteProduct = async (id: string) => {
 
-        await fetch(`/api/deleteProduct?id=${id}`, {
-
-            method: "DELETE",
-
-        });
-
-
-        getProducts();
-
-    };
 
     return (
 
