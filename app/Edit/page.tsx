@@ -20,21 +20,22 @@ export default function EditProductsPage() {
     const [products, setProducts] = useState<Product[]>([]);
     const [message, setMessage] = useState("");
 
+    // Get all products (used on load, after update and after delete)
+    const getProducts = async () => {
+        const res = await fetch("/api/getAllProducts");
+        setProducts(await res.json());
+    };
+
     // check user
     useEffect(() => {
         if (!pb.authStore.isValid) {
             router.push("/login");
             return;
         }
-        //get products
+
         void getProducts();
     }, [router]);
 
-    // get all products
-    async function getProducts() {
-        const response = await fetch("/api/getAllProducts");
-        if (response.ok) setProducts(await response.json());
-    }
     // change product
     function changeProduct(
         id: string,
@@ -61,7 +62,7 @@ export default function EditProductsPage() {
     // Delete product
     async function deleteProduct(id: string) {
         await fetch(`/api/deleteProduct?id=${id}`, { method: "DELETE" });
-        await getProducts();
+        await getProducts();// update table
     }
 
     return (
