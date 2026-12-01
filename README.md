@@ -10,6 +10,7 @@ A Next.js product management application with authentication, product CRUD opera
 - User profile and avatar support
 - Responsive interface
 - Cloudinary image delivery with Next.js `Image` optimization
+- Jest page tests
 - Playwright end-to-end tests
 
 ## Technology
@@ -19,6 +20,7 @@ A Next.js product management application with authentication, product CRUD opera
 - PocketBase for authentication and product data
 - Redis Cloud for homepage content
 - Cloudinary for homepage image delivery
+- Jest for page tests
 - Playwright for end-to-end testing
 
 ## Requirements
@@ -61,6 +63,24 @@ npm run dev
 Open [http://localhost:3000](http://localhost:3000).
 
 ## Testing
+
+### Jest tests
+
+The Jest tests live in `tests/` and match `*.test.ts(x)` / `*.test.js(x)` (see `jest.config.ts`). They request the homepage, login, register, products and admin pages from `http://localhost:3000` and check that each one returns status 200 with the expected content.
+
+Because the tests call the running app, start PocketBase and the dev server first:
+
+```bash
+npm run dev
+```
+
+Then, in a second terminal, run:
+
+```bash
+npm run test
+```
+
+### Playwright tests
 
 Install the Playwright browsers once:
 
